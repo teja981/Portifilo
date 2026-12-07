@@ -852,9 +852,20 @@
       margin: 0 auto;
     }
 
+    /* centre a lone last card on its own row (e.g. the 3rd achievement) */
+    .achievements-grid > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 9px);
+    }
+
     @media (max-width:640px) {
       .achievements-grid {
         grid-template-columns: 1fr;
+      }
+
+      .achievements-grid > :last-child:nth-child(odd) {
+        width: 100%;
       }
     }
 
@@ -2232,7 +2243,7 @@
       <div class="eyebrow">Milestones</div>
       <div class="sec-head">
         <h2>Achievements</h2>
-        <p>Certifications and internships that shaped how I build.</p>
+        <p>Certifications, internships and hackathons that shaped how I build.</p>
       </div>
       <div class="achievements-grid">
         <div class="glass skill-card reveal d1">
@@ -2256,6 +2267,14 @@
               href="https://drive.google.com/file/d/1PLKY9PPiVih44Vch-lgmF2t8M-wEceWK/view?usp=drive_link"
               target="_blank" rel="noopener">Certificate 2 ↗</a>
           </div>
+        </div>
+        <div class="glass skill-card reveal d3">
+          <div class="sk-icon">🏆</div>
+          <h3>IroHub Hackathon 2026</h3>
+          <p>Certificate from IroHub Hackathon 2026, recognising hands-on building and problem-solving in a hackathon setting.</p>
+          <a class="achieve-link"
+            href="https://drive.google.com/file/d/1TN1kGKFeWhVvI6tr4Qd9j0e5kSrU2IiX/view?usp=sharing"
+            target="_blank" rel="noopener">View certificate ↗</a>
         </div>
       </div>
     </section>
