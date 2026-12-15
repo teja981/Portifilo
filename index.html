@@ -474,8 +474,12 @@ footer{text-align:center;padding:40px 8vw 60px;color:var(--muted);font-family:va
         </div>
       </div>
 
-<div class="glass project-card hang-project hang-right">
-  <div class="p-media p-banner" style="--g1:#7c3aed;--g2:#ef4444">
+      <div class="project-row side-right">
+        <span class="tree-node" aria-hidden="true"></span>
+        <span class="tree-branch" aria-hidden="true"></span>
+        <span class="tree-thread" aria-hidden="true"></span>
+        <div class="glass project-card hang-project hang-right">
+          <div class="p-media p-banner" style="--g1:#7c3aed;--g2:#ef4444">
     <div class="banner-glyph">🎬</div>
     <span class="thumb-label">Cine World</span>
     <p class="p-note">Live on Render — open the site to explore.</p>
@@ -485,9 +489,10 @@ footer{text-align:center;padding:40px 8vw 60px;color:var(--muted);font-family:va
     <h3>Cine World — Movie Ticket Booking</h3>
     <p>A movie ticket booking website where users browse what's now showing, watch trailers, and pick their seats through an interactive 3D seat view. It features a 3D screen-ring home, scroll-driven animations, and a layout that works on both mobile and desktop.</p>
     <div class="p-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Three.js</span></div>
-    <div class="p-links"><a class="achieve-link" href="https://cine-world-wegg.onrender.com" target="_blank" rel="noopener">Visit live site ↗</a></div>
-  </div>
-</div>
+            <div class="p-links"><a class="achieve-link" href="https://cine-world-wegg.onrender.com" target="_blank" rel="noopener">Visit live site ↗</a></div>
+          </div>
+        </div>
+      </div>
   </section>
 
   <section id="skills">
@@ -574,6 +579,7 @@ document.querySelectorAll('a,.skill-card,.project-card,.btn,.magnetic-btn,.sound
 
 /* THREE.JS BACKGROUND */
 const canvas=document.getElementById('bg-canvas');
+if (window.THREE && canvas) {
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.25:2));
 renderer.setSize(innerWidth,innerHeight);
@@ -614,6 +620,9 @@ function animate(){
 }
 animate();
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+} else {
+  console.warn('Three.js is unavailable; animated background is disabled.');
+}
 
 /* TILT: skill cards */
 document.querySelectorAll('.skill-card').forEach(card=>{
